@@ -3,4 +3,30 @@ name = "zero2prod"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+path = "src/lib.rs"
+
+
+[[bin]]
+path = "src/main.rs"
+name= "zero2prod"
+
 [dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+actix-web = "4"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+serde = { version = "1", features = ["derive"] }
+config=  "0.14"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4.22", default-features = false, features = ["clock"] }
+
+[dependencies.sqlx]
+version = "0.8.6" # Check crates.io for the latest version
+features = [
+    "runtime-tokio-rustls", 
+    "macros", 
+    "postgres",
+    "uuid",
+    "chrono",
+    "migrate"
+]
