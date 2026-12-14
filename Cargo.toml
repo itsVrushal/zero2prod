@@ -12,6 +12,14 @@ path = "src/main.rs"
 name = "zero2prod"
 
 [dependencies]
+quickcheck = "1.0.3"
+quickcheck_macros = "1"
+rand = "0.8"
+fake = "2.9"
+validator = "0.18"
+claims = "0.7"
+unicode-segmentation = "1"
+serde-aux = "4"
 secrecy = { version = "0.8", features = ["serde"] }
 tracing-log = "0.2"
 reqwest = { version = "0.12", default-features = false, features = [
