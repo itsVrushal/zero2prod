@@ -1,29 +1,27 @@
+//! Newsletter service library crate.
+
 pub mod configuration;
 pub mod routes;
 pub mod startup;
+pub mod telemetry;
 
-
-
-use actix_web::{App, HttpRequest, HttpResponse, HttpServer, Responder, web};
 use actix_web::dev::Server;
+use actix_web::{App, HttpRequest, HttpResponse, HttpServer, Responder, web};
 use std::net::TcpListener;
-
-
 
 async fn health_check() -> impl Responder {
     HttpResponse::Ok().finish()
 }
 
 #[derive(serde::Deserialize)]
-struct FormData{
- email: String,
- name: String
+struct FormData {
+    email: String,
+    name: String,
 }
 
-async fn subscribe(_form: web::Form<FormData>) -> HttpResponse{
+async fn subscribe(_form: web::Form<FormData>) -> HttpResponse {
     HttpResponse::Ok().finish()
 }
-
 
 pub fn run(listener: TcpListener) -> Result<Server, std::io::Error> {
     let server = HttpServer::new(|| {
@@ -35,6 +33,4 @@ pub fn run(listener: TcpListener) -> Result<Server, std::io::Error> {
     .run();
 
     Ok(server)
-
 }
-

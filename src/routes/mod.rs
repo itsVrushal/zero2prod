@@ -1,3 +1,5 @@
+//! HTTP route handlers.
+
 mod health_check;
 mod subscriptions;
 

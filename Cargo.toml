@@ -9,24 +9,33 @@ path = "src/lib.rs"
 
 [[bin]]
 path = "src/main.rs"
-name= "zero2prod"
+name = "zero2prod"
 
 [dependencies]
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+secrecy = { version = "0.8", features = ["serde"] }
+tracing-log = "0.2"
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+] }
 actix-web = "4"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 serde = { version = "1", features = ["derive"] }
-config=  "0.14"
+config = "0.14"
 uuid = { version = "1", features = ["v4"] }
 chrono = { version = "0.4.22", default-features = false, features = ["clock"] }
+log = "0.4"
+tracing = { version = "0.1", features = ["log"] }
+tracing-subscriber = { version = "0.3", features = ["registry", "env-filter"] }
+tracing-bunyan-formatter = "0.3"
+tracing-actix-web = "0.7"
 
 [dependencies.sqlx]
 version = "0.8.6" # Check crates.io for the latest version
 features = [
-    "runtime-tokio-rustls", 
-    "macros", 
+    "runtime-tokio-rustls",
+    "macros",
     "postgres",
     "uuid",
     "chrono",
-    "migrate"
+    "migrate",
 ]
