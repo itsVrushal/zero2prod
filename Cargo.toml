@@ -12,6 +12,7 @@ path = "src/main.rs"
 name = "zero2prod"
 
 [dependencies]
+
 quickcheck = "1.0.3"
 quickcheck_macros = "1"
 rand = "0.8"
@@ -23,6 +24,7 @@ serde-aux = "4"
 secrecy = { version = "0.8", features = ["serde"] }
 tracing-log = "0.2"
 reqwest = { version = "0.12", default-features = false, features = [
+    "json",
     "rustls-tls",
 ] }
 actix-web = "4"
@@ -47,3 +49,8 @@ features = [
     "chrono",
     "migrate",
 ]
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
+wiremock = "0.6"
+serde_json = "1"

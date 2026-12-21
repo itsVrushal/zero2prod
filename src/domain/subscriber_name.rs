@@ -1,57 +1,52 @@
 use unicode_segmentation::UnicodeSegmentation;
 
-
-
 #[derive(Debug)]
 pub struct SubscriberName(String);
-impl SubscriberName{
-    pub fn parse(s:String)-> Result<SubscriberName,String>{
+impl SubscriberName {
+    pub fn parse(s: String) -> Result<SubscriberName, String> {
         let is_empty_or_whitespace = s.trim().is_empty();
         let is_too_long = s.graphemes(true).count() > 256;
         let forbidden_characters = ['/', '(', ')', '"', '<', '>', '\\', '{', '}'];
-        let contains_forbidden_characters = s
-            .chars()
-            .any(|g| forbidden_characters.contains(&g));
+        let contains_forbidden_characters = s.chars().any(|g| forbidden_characters.contains(&g));
         if is_empty_or_whitespace || is_too_long || contains_forbidden_characters {
             Err(format!("{} is not a valid subscriber name.", s))
         } else {
             Ok(Self(s))
         }
-    }   
-    pub fn inner_ref(&self)->&str{
+    }
+    pub fn inner_ref(&self) -> &str {
         &self.0
     }
-    pub fn inner_mut(&mut self)-> &mut str{
+    pub fn inner_mut(&mut self) -> &mut str {
         &mut self.0
     }
-    pub fn inner(self)->String{
+    pub fn inner(self) -> String {
         self.0
     }
 }
 
-impl AsRef<str> for SubscriberName{
-    fn as_ref(&self)-> &str{
+impl AsRef<str> for SubscriberName {
+    fn as_ref(&self) -> &str {
         &self.0
     }
 }
 
-
 #[cfg(test)]
-mod tests{
+mod tests {
     use crate::domain::SubscriberName;
 
     use claims::{assert_err, assert_ok};
-    
+
     #[test]
-    fn a_256_grapheme_long_name_is_valid(){
-        let name="a".repeat(256);
+    fn a_256_grapheme_long_name_is_valid() {
+        let name = "a".repeat(256);
         assert_ok!(SubscriberName::parse(name));
     }
 
     #[test]
     fn a_name_longer_than_256_graphemes_is_rejected() {
-    let name = "o".repeat(257);
-    assert_err!(SubscriberName::parse(name));
+        let name = "o".repeat(257);
+        assert_err!(SubscriberName::parse(name));
     }
 
     #[test]
@@ -77,5 +72,4 @@ mod tests{
         let name = "Ursula Le Guin".to_string();
         assert_ok!(SubscriberName::parse(name));
     }
-
 }
